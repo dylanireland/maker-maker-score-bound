@@ -1,0 +1,381 @@
+% The first player's score in scoring Maker-Maker games. Dylan Ireland, December 2026.
+% One file: the figure is TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first player's score in scoring Maker-Maker games}, pdfauthor={Dylan Ireland}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Ls}{\mathrm{Ls}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{The first player's score in scoring Maker-Maker games}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91A46, 05C57, 05C65, 91A43}
+\keywords{positional game, scoring game, Maker-Maker game, hypergraph, maximum degree}
+
+\begin{document}
+
+\begin{abstract}
+Two players take turns claiming the vertices of a hypergraph until none is left. The score is the number of edges that
+belong completely to the first player minus the number of edges that belong completely to the second. Bagan, Deschamps,
+Duch\^ene, Durain, Effantin, Gledel, Oijid, and Parreau conjectured that with best play the score is at most
+$(\Delta+1)/2$ if no edge is repeated, where $\Delta$ is the maximum degree. We prove this by a small change in their own
+argument for the weaker bound $\Delta$. The proof shows more: if no edge is repeated, the score is at most the largest of the
+numbers $(\deg(x)+\varepsilon(x))/2$, where $x$ runs through the vertices and $\varepsilon(x)$ is $1$ if $\{x\}$ is an edge and
+$0$ otherwise. There is also a version for edges with nonnegative weights. In particular, the score is at most $\Delta/2$ if
+every edge has at least two vertices. This cannot be improved, however large the edges are: for every $k\ge2$ and every
+large $d$ there is a hypergraph without repeated edges that has maximum degree $d$ and score $\lfloor d/2\rfloor$ and
+in which all edges have $k$ vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $H=(V,E)$ be a finite hypergraph with at least one vertex, whose edges are nonempty sets of vertices. An edge may be
+repeated, and then it is counted as often as it occurs. (An empty edge would count for both players and change nothing, so we
+leave it out.) Two players, Left and Right, take turns, and Left begins. A move claims one vertex that is still free, and the
+game ends when no vertex is free. Let $L$ and $R$ be the sets of vertices that Left and Right have then. The \emph{score} is the number of edges contained in $L$ minus the number of
+edges contained in $R$. Left wants it to be large, and Right wants it to be small. The score that results when both play best
+is denoted by $\Ls(H)$. This is the scoring positional game in the Maker-Maker convention, which was introduced by Bagan,
+Deschamps, Duch\^ene, Durain, Effantin, Gledel, Oijid, and Parreau \cite{BDDDEGOP}. The degree $\deg(x)$ of a vertex $x$ is
+the number of edges that contain $x$, and $\Delta(H)$ is the largest degree.
+
+In \cite[Lemma 7]{BDDDEGOP} it is proved that $0\le\Ls(H)\le\Delta(H)$. The upper bound is attained when all edges are copies
+of the same edge $\{x\}$. Without repeated edges, the best example that the authors know is a star: the edge $\{x\}$ and
+$\Delta-1$ edges $\{x,y\}$ with different vertices $y$. Its score is $\lfloor(\Delta+1)/2\rfloor$. They conjecture that no
+hypergraph without repeated edges (a \emph{simple} hypergraph, in their words) with the same $\Delta$ has a larger score.
+
+\begin{conjecture}[Bagan et al.\ {\cite[Conjecture 8]{BDDDEGOP}}]\label{conj}
+If no edge of $H$ is repeated, then $\Ls(H)\le(\Delta(H)+1)/2$.
+\end{conjecture}
+
+If all edges have two vertices, that is, for graphs, they give an exact formula for the score \cite[Theorem 11]{BDDDEGOP},
+which implies $\Ls(H)\le\Delta(H)/2$ \cite[Corollary 13]{BDDDEGOP}. The conjecture is repeated in the thesis of Oijid
+\cite[Conjecture 6.10]{Oijid}. We know of no earlier proof.
+
+We prove a sharper statement, and we prove it for edges with weights. Suppose that no edge is repeated and that every edge $e$
+has a weight $w(e)\ge0$. The score is now the total weight of the edges contained in $L$ minus the total weight of the edges
+contained in $R$, and $\Ls(H,w)$ is the score when both play best. For a vertex $x$ let
+\begin{equation}\label{eq:c}
+c(x)=w(\{x\})+\frac12\sum_{e\ni x,\ e\ne\{x\}}w(e),
+\end{equation}
+where $w(\{x\})=0$ if $\{x\}$ is not an edge. So every edge that contains $x$ counts one half of its weight, except for the
+edge $\{x\}$, which counts its full weight.
+
+\begin{theorem}\label{thm:bound}
+If Left begins with the vertex $x$, then Right can keep the score at most $c(x)$. Hence $\Ls(H,w)\le\max_{x\in V}c(x)$.
+\end{theorem}
+
+If all weights are $1$, then $c(x)=(\deg(x)+1)/2$ if $\{x\}$ is an edge, and $c(x)=\deg(x)/2$ if it is not. An edge that is repeated
+$r$ times can be replaced by one edge of weight $r$. So the theorem has the following consequence.
+
+\begin{corollary}\label{cor:conj}
+Conjecture~\ref{conj} is true. If every edge of $H$ has at least two vertices, then even $\Ls(H)\le\Delta(H)/2$, and this holds
+with repeated edges as well.
+\end{corollary}
+
+The proof refines the authors' own proof of $\Ls(H)\le\Delta(H)$. There Left begins with $x$, and Right deletes $x$ and all
+edges that contain $x$, each of which can bring Left at most $1$, and plays well on the rest. In our proof Right deletes
+only $x$ from these edges and counts each of them with half its weight from then on. This is a small step, and the idea of
+removing the first move is that of \cite{BDDDEGOP}. Galliot, Oijid, and S\'enizergues bound the score of another game in the
+same way \cite[Lemma 5]{GOS}.
+
+A bound by one half of the effect of a single move was proved before for another scoring game. Bensmail and Mc Inerney
+\cite[Theorem 2.2]{BM} let two players color the edges of a graph in turn, and a player captures a vertex if more than half
+of its edges have the color of this player. They show that the first player captures at most $2$ vertices more than the
+second. In their proof the second player follows a strategy of the first player, as if the first move had not been made.
+Cambie and Provoost \cite[Proposition 1]{CP} note that the argument applies to two more games. It also gives a second proof
+of Theorem~\ref{thm:bound}, because the score changes by at most $2c(x)$ when $x$ passes from Right to Left.
+
+In Section~\ref{sec:equality} we ask when the bound is attained. If no edge has more than two vertices, there is a simple answer
+(Proposition~\ref{prop:small}). For large edges one might expect a smaller bound. If all edges have $k$ vertices and
+$\Delta\le k/2$, the score is in fact $0$ (Section~\ref{sec:question}). But for every $k\ge2$ and every large $\Delta$ the score
+$\lfloor\Delta/2\rfloor$ is attained by a hypergraph without repeated edges in which all edges have $k$ vertices
+(Theorem~\ref{thm:uniform}).
+
+\section{Proof of the bound}
+
+We need the fact that it is no disadvantage to begin.
+
+\begin{lemma}[Bagan et al.]\label{lem:first}
+We have $\Ls(H,w)\ge0$. If Right begins instead of Left, he can keep the score at most $0$.
+\end{lemma}
+
+\begin{proof}
+Without weights this is a part of \cite[Lemma 7]{BDDDEGOP}, and the argument is the usual strategy stealing. The rules treat
+both players alike, so the two statements say the same. Suppose that they are false for some $(H,w)$. The game is finite, so
+the second player has a strategy that always ends with a score in his favor. Then the first player can use it too. She claims any vertex $v$.
+From then on she imagines that $v$ is still free and that she is the second player, and she follows the strategy. When it tells her
+to claim $v$, she claims any other free vertex, and this vertex takes the role of $v$. At the end only $v$ is free in the
+imagined game. Whoever gets it there, in reality it is hers. So she has all vertices that the strategy
+gives her, and perhaps $v$ in addition. Since no weight is negative, an additional vertex never harms its owner. So the first
+player always ends with a score in her favor, although the second player follows his strategy. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Let Left begin with $x$, and let $V'=V\setminus\{x\}$. Let $H'$ be the hypergraph on $V'$ with the edges $e\setminus\{x\}$ for
+all $e\in E$ other than $\{x\}$. The weight of $e\setminus\{x\}$ is $w(e)$ if $x\notin e$, and $w(e)/2$ if $x\in e$. (If the same
+set arises twice, the weights are added.) Right now plays as the first player on $H'$, and by Lemma~\ref{lem:first} he can reach a
+score $\sigma'\le0$ there. (If $V'$ is empty, the game is over and $\sigma'=0$.) We compare $\sigma'$ with the score $\sigma$ on $H$.
+Let $S=L\setminus\{x\}$ at the end of the game, so that $V'$ is the disjoint union of $S$ and $R$.
+
+An edge $e$ with $x\notin e$ contributes the same to $\sigma$ and to $\sigma'$. Let $x\in e\ne\{x\}$. Then $e$ is not contained in $R$.
+If $e\setminus\{x\}\subseteq S$, then $e$ contributes $w(e)$ to $\sigma$ and $w(e)/2$ to $\sigma'$. If
+$e\setminus\{x\}\subseteq R$, it contributes $0$ to $\sigma$ and $-w(e)/2$ to $\sigma'$. If $e\setminus\{x\}$ contains vertices of both
+players, it contributes nothing to $\sigma$ and $\sigma'$, and we say that $e$ is \emph{split}. Finally, the edge $\{x\}$ contributes
+$w(\{x\})$ to $\sigma$. Together with \eqref{eq:c} this gives
+\begin{equation}\label{eq:identity}
+\sigma=c(x)+\sigma'-\frac12\sum_{e\text{ split}}w(e),
+\end{equation}
+and therefore $\sigma\le c(x)$.
+\end{proof}
+
+The proof uses only two properties of the score: it changes its sign when the players exchange their sets, and an additional
+vertex never harms its owner. So it gives a little more. Let $f$ be any real function on the subsets of $V$ with
+$f(V\setminus S)=-f(S)$ for all $S$ and $f(S)\le f(T)$ for $S\subseteq T$, and let $f(L)$ be the score. If Left begins with $x$, then
+Right can keep the score at most half of the maximum of $f(S\cup\{x\})-f(S)$ over all $S\subseteq V\setminus\{x\}$. To see this, let
+$S=L\setminus\{x\}$ and $\sigma'=(f(S\cup\{x\})+f(S))/2$. As a function of $S$, the number $\sigma'$ has the same two properties on
+$V\setminus\{x\}$. Right begins there, so he can keep it at most $0$, as in Lemma~\ref{lem:first}. The score is
+$f(S\cup\{x\})=\sigma'+(f(S\cup\{x\})-f(S))/2$.
+
+This more general statement is not a new principle. The game of Bensmail and Mc Inerney is a special case: $V$ is the set of
+edges of a graph, and $f(L)$ is the number of vertices that Left captures minus the number that Right captures. When one edge
+passes from Right to Left, this changes by at most $4$, because the edge has two ends. So the bound is $2$, as in
+\cite[Theorem 2.2]{BM}.
+
+\section{When the bound is attained}\label{sec:equality}
+
+\subsection{Edges with at most two vertices}
+
+In this case no edge is ever split, and the score can be computed easily. For graphs without weights the next statement is
+\cite[Theorem 11]{BDDDEGOP}, with the same proof, and the case of equality can be read off from the proof of \cite[Corollary 13]{BDDDEGOP}.
+
+\begin{proposition}\label{prop:small}
+Suppose that every edge has at most two vertices. Let $c_1\ge c_2\ge\dots\ge c_n$ be the numbers $c(x)$ of all vertices $x$ in decreasing
+order, and let $c_{n+1}=0$. Then
+\[
+\Ls(H,w)=c_1-c_2+c_3-\dots+(-1)^{n-1}c_n .
+\]
+So $\Ls(H,w)=\max_{x\in V}c(x)$ if and only if $c_i=c_{i+1}$ for all even $i\le n$.
+\end{proposition}
+
+\begin{proof}
+Let $t(x)=1$ for $x\in L$ and $t(x)=-1$ for $x\in R$. An edge $\{x\}$ contributes $w(\{x\})\,t(x)$ to the score, and an edge
+$e=\{x,y\}$ contributes $w(e)(t(x)+t(y))/2$. So the score is the sum of all $c(x)t(x)$, that is, the sum of $c$ over $L$ minus the
+sum of $c$ over $R$. Suppose that Left always claims a free vertex with the largest $c$. Before her $i$-th move only $2i-2$ vertices are
+claimed, so her $i$-th vertex $x$ has $c(x)\ge c_{2i-1}$. Hence the sum over $L$ is at least $c_1+c_3+\cdots$, the sum over $R$ is at most
+$c_2+c_4+\cdots$, and the score is at least the right-hand side. If Right always claims a free vertex with the largest $c$, his $i$-th
+vertex $x$ has $c(x)\ge c_{2i}$, and the score is at most the right-hand side. The last statement follows, because the
+right-hand side is $c_1-(c_2-c_3)-(c_4-c_5)-\cdots$, and no bracket is negative.
+\end{proof}
+
+In the star of \cite{BDDDEGOP} the center has $c(x)=(\Delta+1)/2$, and the other $\Delta-1$ vertices have $c(y)=1/2$. So the bound
+is attained when $\Delta$ is odd. The star is far from the only example. Take a graph with an odd number of vertices in which all degrees are equal, and add the
+edge $\{x\}$ for every vertex $x$. Then $c(x)=(\Delta+1)/2$ for all vertices, and the score is $(\Delta+1)/2$.
+
+\subsection{Large edges}
+
+From now on the edges have no weights. By \eqref{eq:identity}, Left cannot reach $c(x)$ when an edge that contains $x$ is split, unless
+$\sigma'>0$. An edge with many vertices is easy to split. For example, if all edges have $k$ vertices and contain $x$, then the score is
+at most $\Delta(H)/2^{k-1}$: if Left begins with $x$, Right can use the strategy of Erd\H{o}s and Selfridge \cite{ES} in the form of
+\cite[Theorem 10]{BDDDEGOP}, and otherwise he claims $x$. For other hypergraphs the size of the edges need not help Right.
+
+\begin{theorem}\label{thm:uniform}
+Let $k\ge2$ and $d\ge\binom{2k-1}{k-1}$ be integers. There is a hypergraph $H$ without repeated edges in which all edges have $k$
+vertices, such that $\Delta(H)=d$ and $\Ls(H)=\lfloor d/2\rfloor$. It has a vertex $x$ such that $H$ together with the edge
+$\{x\}$ has maximum degree $d+1$ and score $\lfloor(d+2)/2\rfloor$.
+\end{theorem}
+
+So, up to rounding, both bounds of Corollary~\ref{cor:conj} are attained for every $k\ge2$ and every large $\Delta$. For $k=2$ a
+star with $d$ edges has these properties by Proposition~\ref{prop:small}. From now on let $k\ge3$ and $s=k-1$.
+
+We define a hypergraph $G_k$ with the $2k+1$ vertices $x$, $p$, $q$, $a_1,\dots,a_s$, $b_1,\dots,b_s$. Let $A=\{a_1,\dots,a_s\}$,
+$B=\{b_1,\dots,b_s\}$ and $Z=A\cup B$. The sets $\{a_i,b_i\}$ are called \emph{pairs}, and a \emph{transversal} is a subset of $Z$ that contains
+exactly one vertex of each pair. For example, $A$ and $B$ are transversals. The edges of $G_k$ are
+\begin{enumerate}
+\item[(1)] $\{x\}\cup A$ and $\{x\}\cup B$,
+\item[(2)] $\{p,q\}\cup Y$ for all $Y\subset Z$ with $s-1$ vertices,
+\item[(3)] $\{p\}\cup Y$ for all transversals $Y$ other than $A$ and $B$,
+\item[(4)] $\{q\}\cup Y$ for all $Y\subset Z$ with $s$ vertices that are not transversals.
+\end{enumerate}
+They all have $k$ vertices. Figure~\ref{fig:fano} shows $G_3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw (0,0)--(4,0)--(2,3.464)--(0,0);
+  \draw (0,0)--(3,1.732);
+  \draw (4,0)--(1,1.732);
+  \draw (2,3.464)--(2,0);
+  \fill (0,0) circle (2.2pt);
+  \fill (4,0) circle (2.2pt);
+  \fill (2,3.464) circle (2.2pt);
+  \fill (2,0) circle (2.2pt);
+  \fill (1,1.732) circle (2.2pt);
+  \fill (3,1.732) circle (2.2pt);
+  \fill (2,1.155) circle (2.2pt);
+  \node[left] at (-0.05,0) {$a_1$};
+  \node[right] at (4.05,0) {$a_2$};
+  \node[above] at (2,3.52) {$b_2$};
+  \node[below] at (2,-0.05) {$x$};
+  \node[left] at (0.92,1.8) {$p$};
+  \node[right] at (3.08,1.8) {$q$};
+  \node at (2.27,1.6) {$b_1$};
+\end{tikzpicture}
+\caption{The hypergraph $G_3$. Its ten edges are the six lines of the picture and the four sets $\{p,q,z\}$ with
+$z\in\{a_1,a_2,b_1,b_2\}$. With the line $\{x,p,q\}$ in place of these four sets it would be the Fano plane.}
+\label{fig:fano}
+\end{figure}
+
+\begin{lemma}\label{lem:gadget}
+Suppose that on $G_k$ Left has claimed $x$, all other vertices are free, and Right is to move. Then Left can reach a score of at least $1$.
+\end{lemma}
+
+\begin{proof}
+Each player still gets $k$ vertices. Let $Y$ be the set of vertices of $Z$ that Left has at the end. We claim that the score is at least $1$ in each of
+the following three cases.
+\begin{enumerate}
+\item[(a)] Left has $p$ and $q$.
+\item[(b)] Left has $p$, Right has $q$, and $Y$ is a transversal.
+\item[(c)] Left has $q$, Right has $p$, and $Y$ is $A$ or $B$ or not a transversal.
+\end{enumerate}
+In case (a) $Y$ has $s-1$ vertices, and Left has the edge $\{p,q\}\cup Y$. Right has no edge, because every edge contains $x$, $p$ or $q$.
+
+In the other two cases $Y$ and $Y'=Z\setminus Y$ have $s$ vertices each. Right has an edge only if the set of all his vertices is an edge, and
+this set is $\{q\}\cup Y'$ in case (b) and $\{p\}\cup Y'$ in case (c). If $Y$ is $A$ or $B$, then $Y'$ is $B$ or $A$. So Left has the edge
+$\{x\}\cup Y$, and neither $\{p\}\cup Y'$ nor $\{q\}\cup Y'$ is an edge. If $Y$ is another transversal, then so is $Y'$. This is case (b), Left has
+the edge $\{p\}\cup Y$, and $\{q\}\cup Y'$ is not an edge. If $Y$ is not a transversal, then neither is $Y'$. This is case (c), Left has the
+edge $\{q\}\cup Y$, and $\{p\}\cup Y'$ is not an edge.
+
+It remains to show that Left can reach one of the three cases.
+
+\emph{Right begins with $q$.} Left claims $p$. From then on she answers each vertex of $Z$ with the other vertex of its pair. This leads to
+case (b).
+
+\emph{Right begins with a vertex $z$ of $Z$.} Left claims $p$. If Right does not claim $q$ with his next move, she claims $q$, and we are in case
+(a). If he does, she claims the other vertex of the pair of $z$ and goes on as before. This leads to case (b).
+
+\emph{Right begins with $p$.} Left claims $q$. Now Right has to claim a vertex of $Z$. The definition of $G_k$ does not change when the pairs are
+permuted, or when every $a_i$ is exchanged with $b_i$. So we may assume that he claims $a_1$. Left claims $b_2$. From then on, whenever Right is to move
+and Left has not yet reached her goal, there are an index $j\ne1$ and a set $I$ of indices other than $1$ and $j$ such that
+\begin{center}
+Right has $a_1$ and all $a_i$ with $i\in I$,\\
+Left has $b_j$ and all $b_i$ with $i\in I$,
+\end{center}
+and the free vertices are $b_1$, $a_j$ and both vertices of all other pairs. This is true at first, with $j=2$ and $I=\emptyset$. Right has three
+kinds of moves.
+If he claims $b_1$, he has a whole pair. Then $Y$ is not a transversal, whatever happens later, and this is case (c).
+If he claims a vertex of a pair whose two vertices were free, Left claims $a_j$ and has a whole pair. Again this is case (c).
+If he claims $a_j$, Left claims $b_l$ in a pair whose two vertices are free, and the position is as described, with $l$ in place of $j$ and with $j$ in
+$I$. If there is no such pair, then $b_1$ is the last free vertex. Left claims it and has $Y=B$, which is case (c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform} for $k\ge3$]
+In $G_k$ the vertex $x$ has degree $2$. For every set $Y\subset Z$ with $s$ vertices other than $A$ and $B$, exactly one of $\{p\}\cup Y$ and
+$\{q\}\cup Y$ is an edge. So a vertex of $Z$ has degree
+\[
+1+\binom{2s-1}{s-2}+\binom{2s-1}{s-1}-1=\binom{2s}{s-1}.
+\]
+The degree of $p$ is $\binom{2s}{s-1}+2^s-2$, and the degree of $q$ is $\binom{2s}{s-1}+\binom{2s}{s}-2^s$. Since $2^s\le\binom{2s}{s}$ and
+$\binom{2s}{s-1}+\binom{2s}{s}=\binom{2k-1}{k-1}$, all vertices other than $x$ have degree less than $\binom{2k-1}{k-1}$.
+
+Let $m=\lfloor d/2\rfloor$. Take $m$ copies of $G_k$ that have the vertex $x$ in common and nothing else. If $d$ is odd, add one more edge,
+which consists of $x$, $p$, $q$ and $k-3$ vertices of $Z$ in one of the copies. Let $H$ be the resulting hypergraph. No edge is repeated, $x$ has degree
+$d$, and all other vertices have degree at most $\binom{2k-1}{k-1}\le d$. So $\Delta(H)=d$.
+
+Left begins with $x$. The other vertices form $m$ sets of $2k$ vertices, one for each copy. Whenever Right claims a vertex in one of these sets, Left
+answers in the same set with the strategy of Lemma~\ref{lem:gadget}. She can do so, because $2k$ is even. So she gets a score of at least $1$ from each copy.
+The additional edge, if there is one, contains $x$ and cannot belong to Right. Hence $\Ls(H)\ge m$. By Corollary~\ref{cor:conj} $\Ls(H)\le d/2$, and the score is
+an integer. So $\Ls(H)=m$. If the edge $\{x\}$ is added, the same strategy gives at least $m+1$, and Corollary~\ref{cor:conj} gives at most $(d+2)/2$.
+\end{proof}
+
+For $k=3$ three copies are already enough, because $p$ and $q$ have degree $6$ in $G_3$ and the vertices of $Z$ have degree $4$. So the theorem
+holds for $k=3$ and all $d\ge6$. The hypergraph for $d=6$ has $19$ vertices, $30$ edges with three vertices each, and score $3$.
+
+\section{Computations}
+
+No proof in this paper needs a computer. The hypergraph $G_3$ was found by a computer search. Two programs in Python, which are ancillary files of
+this paper, check the finite statements. They need no other packages, and each runs for a few seconds.
+
+The function \file{solve} of the program \file{verify.py} knows only the rules of the game and looks at every position. With this
+function the program checks Theorem~\ref{thm:bound}, for every first move, on all $32{,}906$ hypergraphs without repeated edges on
+the vertex sets $\{1,\dots,n\}$ with $n\le4$ and on $1{,}500$ random hypergraphs with weights and up to seven vertices. It checks equation \eqref{eq:identity} on $400$ random hypergraphs with weights, for all ways to divide the vertices, and
+the more general statement after the proof on $300$ random games. It checks Proposition~\ref{prop:small} and the examples after it on small
+hypergraphs, and the bound $\Delta(H)/2^{k-1}$ of Section~\ref{sec:equality} for $k=3$ and at most six vertices. For $k=3,\dots,6$ it goes
+through all end positions in the proof of Lemma~\ref{lem:gadget}, and it finds that the best score in this lemma is exactly $1$. For $k=3$, $4$ and
+$5$ it plays the strategy of the proof against every play of Right. For $k=3$ and $d=6$, $7$ it confirms both scores in
+Theorem~\ref{thm:uniform}. These hypergraphs are too large for \file{solve}. So the program computes the lower bound copy by copy, as
+in the proof, and takes the upper bound from Theorem~\ref{thm:bound}.
+
+The program \file{second\_check.py} has no code in common with the first one and uses other methods. It repeats the check of Theorem~\ref{thm:bound} for $n\le4$ and
+that of the score in Lemma~\ref{lem:gadget} for $k=3,\dots,6$. For $k=3$ and $d=6$ it also solves the game on the hypergraph of
+Theorem~\ref{thm:uniform} completely, for all first moves, and finds the score $3$. The edges of the examples are in the file \file{examples.json}.
+
+\section{A question}\label{sec:question}
+
+The number $\binom{2k-1}{k-1}$ in Theorem~\ref{thm:uniform} comes from the construction. We do not know how small $d$ can be.
+
+\begin{question}
+Let $k\ge3$. For which $d\ge2$ is there a hypergraph $H$ without repeated edges in which all edges have $k$ vertices, such that
+$\Delta(H)=d$ and $\Ls(H)=\lfloor d/2\rfloor$?
+\end{question}
+
+For $d\le k/2$ there is none, because in this case $\Ls(H)=0$. This follows from a pairing strategy as in the work of Hales and Jewett
+\cite{HJ}: any $m$ edges together have at least $km/d\ge2m$ vertices. By Hall's theorem we can therefore assign two vertices of $e$ to every
+edge $e$ so that no vertex is assigned twice. Whenever Left claims one of the two vertices of an edge, Right claims the other one if it is
+free. So Left gets no edge, the score is at most $0$, and by Lemma~\ref{lem:first} it is $0$.
+
+For $k=3$ the Fano plane shows that $d=3$ is possible. Left gets four of its seven points and Right gets three. A set of four points either
+contains exactly one line, or it contains none and the other three points are a line. So the score is $1$ or $-1$, and by
+Lemma~\ref{lem:first} Left can reach $1$. Since the copies of $G_3$ give all $d\ge6$, only $d=2$, $4$ and $5$ are left for $k=3$.
+
+\subsection*{Acknowledgments}
+The examples, the proofs, the programs and the text were made with generative AI tools under the author's
+direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BDDDEGOP}
+G. Bagan, Q. Deschamps, E. Duch\^ene, B. Durain, B. Effantin, V. Gledel, N. Oijid, and A. Parreau, Incidence, a scoring
+positional game on graphs, \emph{Discrete Math.} \textbf{347} (2024), no. 8, 113570.
+\href{https://arxiv.org/abs/2211.01083}{arXiv:2211.01083}.
+
+\bibitem{BM}
+J. Bensmail and F. Mc Inerney, On a vertex-capturing game, \emph{Theoret. Comput. Sci.} \textbf{923} (2022), 27-46.
+\href{https://doi.org/10.1016/j.tcs.2022.04.050}{doi:10.1016/j.tcs.2022.04.050}.
+
+\bibitem{CP}
+S. Cambie and M. Provoost, On edge-colouring-games by Erd\H{o}s, and Bensmail and Mc Inerney, preprint, 2025.
+\href{https://arxiv.org/abs/2505.03497}{arXiv:2505.03497}.
+
+\bibitem{ES}
+P. Erd\H{o}s and J. L. Selfridge, On a combinatorial game, \emph{J. Combin. Theory Ser. A} \textbf{14} (1973), 298-301.
+\href{https://doi.org/10.1016/0097-3165(73)90005-8}{doi:10.1016/0097-3165(73)90005-8}.
+
+\bibitem{GOS}
+F. Galliot, N. Oijid, and J. S\'enizergues, A two-player version of the assignment problem, preprint, 2026.
+\href{https://arxiv.org/abs/2602.02628}{arXiv:2602.02628}.
+
+\bibitem{HJ}
+A. W. Hales and R. I. Jewett, Regularity and positional games, \emph{Trans. Amer. Math. Soc.} \textbf{106} (1963), 222-229.
+\href{https://doi.org/10.1090/S0002-9947-1963-0143712-1}{doi:10.1090/S0002-9947-1963-0143712-1}.
+
+\bibitem{Oijid}
+N. Oijid, \emph{Complexity of positional games on graphs}, Ph.D. thesis, Universit\'e Claude Bernard Lyon 1, 2024.
+\url{https://theses.hal.science/tel-04743945}.
+
+\end{thebibliography}
+
+\end{document}
