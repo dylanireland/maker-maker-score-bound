@@ -6,6 +6,8 @@ authors:
   - family-names: Ireland
     given-names: Dylan
 version: 1.0.0
+date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07362"
 license: MIT
 abstract: >-
   Two players take turns claiming the vertices of a hypergraph. The score is the number of edges that belong

@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07362](https://hexagonmath.org/2612.07362).
 
 The paper is [paper.tex](paper.tex). It proves a conjecture of G. Bagan, Q. Deschamps, E. Duchêne, B. Durain,
 B. Effantin, V. Gledel, N. Oijid and A. Parreau [1, Conjecture 8] about how far the first player of a certain
