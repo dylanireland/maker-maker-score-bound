@@ -68,8 +68,7 @@ to be CONFIRMED. The function `solve` in [verify.py](verify.py) knows only the r
 position. With it the program checks the bound on all 32,906 boards with one to four points and no repeated
 group, and on 1,500 random boards with weights and up to seven points. It then checks the examples.
 [second_check.py](second_check.py) is separately written, uses other methods, and solves the board with 19 points
-completely. The boards are in [examples.json](examples.json). Both programs are set up to run on GitHub after
-every change.
+completely. The boards are in [examples.json](examples.json).
 
 The programs cannot check all boards. That is what the proof is for, and it needs no computer.
 
